@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rosa_roja🌹</title>
+
+    <link rel="stylesheet" href="Anima.css">
+
+    <style>
+        body {
+            background: #6a0dad; 
+            margin: 0;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .jarron {
+            display: inline-block;
+            padding: 30px;
+            border: 4px solid white;
+            border-radius: 50% 50% 40% 40%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            margin-top: 30px;
+        }
+
+        .imagen {
+            width: 250px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .imagen:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 class="titulo">
+        Esta Flor Es Para Ti...💝🫶
+    </h1>
+
+    <h2 id="frase"></h2>
+
+    <div class="flower__wrapper">
+        <div class="corazones"></div>
+
+        <div class="flower__sparkles">
+            <div class="flower__sparkle"></div>
+            <div class="flower__sparkle"></div>
+            <div class="flower__sparkle"></div>
+            <div class="flower__sparkle"></div>
+            <div class="flower__sparkle"></div>
+            <div class="flower__sparkle"></div>
+            <div class="flower__sparkle"></div>
+            <div class="flower__sparkle"></div>
+        </div>
+
+      
+            <img class="imagen" 
+                 src="https://i.pinimg.com/originals/4d/80/56/4d80564c89721f9a75cd1df36e42a467.gif" 
+                 id="activarAudio">
+        </div>
+    </div>
+
+    
+    <audio id="musica">
+        <source src="Rauw-Alejandro-Aquel-Nap-ZzZz-_Letra_.mp3"audio/mp3">
+    </audio>
+
+    <script>
+        const frases = [
+            "feliz san valentin mi amor",
+            "01/01/2026",
+            "Amarte es mi parte favorita del día ❤️",
+            "Tu sonrisa ilumina todo lo que soy ✨",
+            "Contigo todo es más bonito 🌸",
+            "Eres mi razón, mi paz y mi todo 🫶",
+            "Si tú estás, todo vale la pena 💝",
+            "Mi corazón late más fuerte por ti 💝",
+            "Eres mi lugar favorito en el mundo 🌷",
+            "No sabía qué era el amor… hasta que te conocí 💝",
+            "Desde que llegaste, todo en mi vida tiene más sentido",
+            "Eres la casualidad más hermosa que me pasó",
+            "Contigo aprendí que el amor sí es real",
+            "No necesito nada más si te tengo a ti",
+            "Eres mi pensamiento favorito del día",
+            "Cada momento contigo vale oro",
+            "Mi lugar favorito es a tu lado",
+            "Eres el sueño que no quiero despertar.",
+            "Gracias por hacer mi mundo más bonito",
+            "Tu voz es mi sonido favorito",
+            "Si sonríes, mi día mejora al instante",
+            "Eres mi persona favorita en todo el universo",
+            "Contigo hasta lo simple se vuelve especial",
+            "No sabía cuánto podía amar… hasta que te conocí",
+            "Siempre te elegiría a ti, una y mil veces más",
+            "te amo de aca a la luna en pasitos de caracol y de aca a la luna en pasiros de tortuga",
+            "te amo princesa",
+        ];
+
+        let i = 0;
+        const fraseEl = document.getElementById('frase');
+
+        fraseEl.textContent = frases[0];
+
+        setInterval(() => {
+            i = (i + 1) % frases.length;
+            fraseEl.style.opacity = 0;
+            setTimeout(() => {
+                fraseEl.textContent = frases[i];
+                fraseEl.style.opacity = 1;
+            }, 300);
+        }, 3000);
+
+        const imagen = document.getElementById("activarAudio");
+        const audio = document.getElementById("musica");
+
+        imagen.addEventListener("click", function() {
+            audio.play();
+        });
+    </script>
+
+</body>
+</html>
